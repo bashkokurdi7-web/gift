@@ -172,6 +172,26 @@ main,footer{position:relative;z-index:1}
 .pk li svg{width:11px;height:11px;margin-top:3px}
 .pk .btn{font-size:12px;padding:7px 2px;letter-spacing:.5px}
 @media(min-width:700px){.pk{padding:14px 10px}.pk .pi{width:50px;height:50px}.pk .pi svg{width:26px;height:26px}.pk h3{font-size:20px}.pk .pr{font-size:22px}.pk p.mut,.pk li{font-size:13px}.pk .btn{font-size:14px;padding:9px 6px}}
+
+/* Compact purchase form */
+#fm{max-width:620px;margin:auto;padding:16px;gap:10px;border-radius:16px;background:#1b2114;scroll-margin-top:80px}
+#fm label>span{margin-bottom:4px;font-size:12px}
+#fm input:not([type]),#fm input[type=tel]{padding:8px 12px;min-height:44px;border-radius:9px}
+#fm h3{margin:6px 0 0;font-size:15px;letter-spacing:0}
+#fm .sel{border-radius:10px;padding:10px 12px;font-size:13px}
+#fm .pms{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#fm .pay-choice{min-width:0;min-height:64px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;cursor:pointer;font-weight:700;font-size:13px}
+#fm .pay-choice.on{border-color:var(--acc);color:var(--acc);background:#302817}
+#fm .pay-choice img{height:25px;max-width:85%;object-fit:contain;background:white;border-radius:4px;padding:2px}
+#fm .pay-detail{grid-column:1/-1;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px;display:grid;justify-items:center;gap:8px;text-align:center}
+#fm .pay-detail .qr{width:120px;height:120px;border-radius:8px}
+#fm .rc{padding:12px;border-radius:10px;gap:5px}
+#fm .btn{clip-path:none;border-radius:9px;padding:10px 14px;letter-spacing:0}
+#fm .chk{align-items:center;font-size:12px}#fm .chk input{margin:0;flex:none}
+#fm .chk>span{margin:0}#fm .ib{border-radius:8px;width:36px;height:36px}
+#onlinebar{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 0;color:var(--mut);font-size:12px}
+#onlinebar b{color:var(--ok);font-size:16px;font-family:var(--hf)}
+#onlinebar i{width:7px;height:7px;border-radius:50%;background:var(--mut)}#onlinebar.connected i{background:var(--ok);box-shadow:0 0 8px #7fc66b88}
 </style>
 </head>
 <body>
@@ -183,6 +203,7 @@ main,footer{position:relative;z-index:1}
 <nav id="dr" aria-label="menu"></nav><div id="ov"></div>
 
 <main class="w">
+  <div id="onlinebar"><i></i><span data-i="onlineNow"></span><b id="onlineCount">—</b></div>
   <div style="margin-top:14px"><div id="slw"><div class="emp ld">…</div></div><p id="tag" style="text-align:center;margin-top:12px"></p><div id="qn" class="qn"></div></div>
 
   <section class="sec" id="live"><h2 data-i="live"></h2><div id="lv"><div class="emp ld">…</div></div></section>
@@ -238,7 +259,7 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 /* ---------- i18n ---------- */
 const T={
-ar:{menu:'القائمة',live:'البث المباشر',rules:'قوانين البطولة',parts:'المشاركون المعتمدون',plit:'باقات PLIT',track:'تتبع الطلب',about:'عن المنصة',faq:'الأسئلة الشائعة',contact:'تواصل معنا',privacy:'سياسة الخصوصية',terms:'الشروط والأحكام',refund:'سياسة الاسترجاع',
+ar:{onlineNow:'المتصلون الآن',menu:'القائمة',live:'البث المباشر',rules:'قوانين البطولة',parts:'المشاركون المعتمدون',plit:'باقات PLIT',track:'تتبع الطلب',about:'عن المنصة',faq:'الأسئلة الشائعة',contact:'تواصل معنا',privacy:'سياسة الخصوصية',terms:'الشروط والأحكام',refund:'سياسة الاسترجاع',
 offline:'لا يوجد بث مباشر حالياً',offlineS:'سيظهر البث هنا عند بدء البطولة',noRules:'لم تتم إضافة قوانين بعد',noParts:'لا يوجد مشاركون معتمدون بعد',total:'إجمالي المشاركين',noFaq:'لا توجد أسئلة حالياً',noPkg:'لا توجد باقات',noSlide:'لا توجد صور',noPay:'لا توجد طرق دفع متاحة حالياً',
 unavail:'غير متاح',select:'اختيار',cur:'د.ع',
 f_title:'طلب شراء باقة',f_pkg:'الباقة المختارة',f_none:'اختر باقة أولاً',f_name:'الاسم الثلاثي',f_phone:'رقم الواتساب',f_pubg:'معرّف اللاعب (PUBG ID)',f_pay:'طريقة الدفع',f_use:'اختيار',f_used:'تم الاختيار',f_acc:'رقم الحساب',f_amount:'المبلغ',f_rec:'إيصال الدفع',f_up:'ارفع صورة الإيصال',f_rep:'استبدال',f_rm:'حذف',f_terms:'أوافق على',f_submit:'إرسال الطلب',f_sending:'جاري الإرسال...',
@@ -247,7 +268,7 @@ t_go:'تحقق',t_nf:'لم يتم العثور على طلب بهذا الرمز
 c_title:'الدعم المباشر',c_ph:'اكتب رسالتك...',c_closed:'تم إغلاق هذه المحادثة',c_hi:'مرحباً، كيف يمكننا مساعدتك؟',
 ph:'الهاتف',em:'البريد',ad:'العنوان',hr:'ساعات العمل',empty:'لا توجد معلومات',
 e_terms_required:'يجب الموافقة على الشروط',e_invalid_name:'أدخل الاسم الثلاثي بشكل صحيح',e_invalid_phone:'رقم الواتساب غير صحيح',e_invalid_pubg_id:'معرّف اللاعب غير صحيح (أرقام فقط)',e_package_unavailable:'الباقة غير متاحة',e_method_disabled:'طريقة الدفع غير متاحة',e_invalid_receipt:'تعذّر التحقق من الإيصال، أعد رفعه',e_receipt_used:'هذا الإيصال مستخدم مسبقاً',e_rate_limited:'محاولات كثيرة، حاول لاحقاً',e_conversation_closed:'المحادثة مغلقة',e_auth_required:'تعذّر بدء الجلسة',e_forbidden:'غير مسموح',e_generic:'حدث خطأ، حاول مرة أخرى',e_type:'نوع الملف غير مدعوم (JPG/PNG/WEBP)',e_size:'حجم الملف أكبر من 5MB',e_need_pkg:'اختر باقة',e_need_pay:'اختر طريقة الدفع',e_need_rec:'ارفع إيصال الدفع'},
-ku:{menu:'مینیو',live:'پەخشی ڕاستەوخۆ',rules:'ڕێساکانی پاڵەوانێتی',parts:'بەشداربووە پەسەندکراوەکان',plit:'پاکێجەکانی PLIT',track:'بەدواداچوونی داواکاری',about:'دەربارە',faq:'پرسیارە باوەکان',contact:'پەیوەندی',privacy:'سیاسەتی تایبەتمەندی',terms:'مەرج و ڕێساکان',refund:'سیاسەتی گەڕاندنەوە',
+ku:{onlineNow:'ئۆنلاین ئێستا',menu:'مینیو',live:'پەخشی ڕاستەوخۆ',rules:'ڕێساکانی پاڵەوانێتی',parts:'بەشداربووە پەسەندکراوەکان',plit:'پاکێجەکانی PLIT',track:'بەدواداچوونی داواکاری',about:'دەربارە',faq:'پرسیارە باوەکان',contact:'پەیوەندی',privacy:'سیاسەتی تایبەتمەندی',terms:'مەرج و ڕێساکان',refund:'سیاسەتی گەڕاندنەوە',
 offline:'ئێستا پەخشی ڕاستەوخۆ نییە',offlineS:'کاتێک پاڵەوانێتی دەست پێدەکات پەخشەکە لێرە دەردەکەوێت',noRules:'هێشتا ڕێسا زیاد نەکراوە',noParts:'هێشتا بەشداربووی پەسەندکراو نییە',total:'کۆی بەشداربووان',noFaq:'ئێستا پرسیار نییە',noPkg:'هیچ پاکێجێک نییە',noSlide:'وێنە نییە',noPay:'ئێستا شێوازی پارەدان بەردەست نییە',
 unavail:'بەردەست نییە',select:'هەڵبژێرە',cur:'دینار',
 f_title:'داواکاری کڕینی پاکێج',f_pkg:'پاکێجی هەڵبژێردراو',f_none:'سەرەتا پاکێجێک هەڵبژێرە',f_name:'ناوی سیانی',f_phone:'ژمارەی واتسئەپ',f_pubg:'ئایدی یاریزان (PUBG ID)',f_pay:'شێوازی پارەدان',f_use:'هەڵبژێرە',f_used:'هەڵبژێردرا',f_acc:'ژمارەی هەژمار',f_amount:'بڕی پارە',f_rec:'پسوولەی پارەدان',f_up:'وێنەی پسوولە باربکە',f_rep:'گۆڕین',f_rm:'سڕینەوە',f_terms:'ڕازیم بە',f_submit:'ناردنی داواکاری',f_sending:'دەنێردرێت...',
@@ -256,7 +277,7 @@ t_go:'پشکنین',t_nf:'داواکاری بەم کۆدە نەدۆزرایەو�
 c_title:'پشتگیری ڕاستەوخۆ',c_ph:'نامەکەت بنووسە...',c_closed:'ئەم گفتوگۆیە داخراوە',c_hi:'سڵاو، چۆن یارمەتیت بدەین؟',
 ph:'تەلەفۆن',em:'ئیمەیڵ',ad:'ناونیشان',hr:'کاتی کار',empty:'زانیاری نییە',
 e_terms_required:'دەبێت ڕازی بیت بە مەرجەکان',e_invalid_name:'ناوی سیانی بە دروستی بنووسە',e_invalid_phone:'ژمارەی واتسئەپ هەڵەیە',e_invalid_pubg_id:'ئایدی یاریزان هەڵەیە (تەنها ژمارە)',e_package_unavailable:'پاکێجەکە بەردەست نییە',e_method_disabled:'شێوازی پارەدان بەردەست نییە',e_invalid_receipt:'پسوولەکە پشتڕاست نەکرایەوە، دووبارە باری بکە',e_receipt_used:'ئەم پسوولەیە پێشتر بەکارهاتووە',e_rate_limited:'هەوڵی زۆرە، دواتر هەوڵ بدەرەوە',e_conversation_closed:'گفتوگۆکە داخراوە',e_auth_required:'دەستپێکردنی دانیشتن سەرکەوتوو نەبوو',e_forbidden:'ڕێگەپێدراو نییە',e_generic:'هەڵەیەک ڕوویدا، دووبارە هەوڵ بدەرەوە',e_type:'جۆری فایل پشتگیری ناکرێت (JPG/PNG/WEBP)',e_size:'قەبارەی فایل لە 5MB زیاترە',e_need_pkg:'پاکێجێک هەڵبژێرە',e_need_pay:'شێوازی پارەدان هەڵبژێرە',e_need_rec:'وێنەی پسوولە باربکە'},
-en:{menu:'Menu',live:'Live Broadcast',rules:'Tournament Rules',parts:'Approved Participants',plit:'PLIT Packages',track:'Track Request',about:'About',faq:'FAQ',contact:'Contact',privacy:'Privacy Policy',terms:'Terms and Conditions',refund:'Refund Policy',
+en:{onlineNow:'Online now',menu:'Menu',live:'Live Broadcast',rules:'Tournament Rules',parts:'Approved Participants',plit:'PLIT Packages',track:'Track Request',about:'About',faq:'FAQ',contact:'Contact',privacy:'Privacy Policy',terms:'Terms and Conditions',refund:'Refund Policy',
 offline:'No live broadcast right now',offlineS:'The stream will appear here when the tournament starts',noRules:'No rules have been added yet',noParts:'No approved participants yet',total:'Total participants',noFaq:'No questions yet',noPkg:'No packages',noSlide:'No images',noPay:'No payment methods available right now',
 unavail:'Unavailable',select:'Select',cur:'IQD',
 f_title:'Package Purchase Request',f_pkg:'Selected package',f_none:'Select a package first',f_name:'Full three-part name',f_phone:'WhatsApp number',f_pubg:'PUBG Player ID',f_pay:'Payment method',f_use:'Select',f_used:'Selected',f_acc:'Account number',f_amount:'Amount',f_rec:'Payment receipt',f_up:'Upload receipt image',f_rep:'Replace',f_rm:'Remove',f_terms:'I accept the',f_submit:'Submit request',f_sending:'Submitting...',
@@ -366,13 +387,12 @@ const curPkg=()=>S.pkgs.find(p=>p.code===S.pkg);
 function renderSel(){const p=curPkg();$('#sel').innerHTML=p?`${t('f_pkg')}: <b style="color:var(--acc)">${p.code.toUpperCase()}</b> — <b>${fmt(p.price_iqd)} ${t('cur')}</b>`:`<span class="mut">${t('f_none')}</span>`;
   $('#sbm').textContent=S.busy?t('f_sending'):t('f_submit');$('#sbm').disabled=S.busy}
 function renderPm(){
-  const p=curPkg();
-  $('#pm').innerHTML=S.pms.length?S.pms.map(m=>`<div class="pc ${S.pm===m.code?'on':''}"><div class="ph">${m.logo_path?`<img src="${U(m.logo_path)}" alt="">`:''}<b>${esc(m.name)}</b></div>
-   ${m.qr_path?`<img class="qr" src="${U(m.qr_path)}" alt="QR ${esc(m.name)}" loading="lazy">`:''}
-   <div><div class="mut" style="font-size:13px">${t('f_acc')}</div><div class="row"><code>${esc(m.account_number)||'—'}</code>${m.account_number?`<button type="button" class="ib" data-cp="${esc(m.account_number)}" aria-label="${t('copy')}">${ic('copy',16)}</button>`:''}</div>${m.account_holder?`<div class="mut" style="font-size:13px">${esc(m.account_holder)}</div>`:''}</div>
-   <div class="amt">${t('f_amount')}: <b>${p?fmt(p.price_iqd)+' '+t('cur'):'—'}</b></div>
-   <button type="button" class="btn sm" data-pick="${m.code}">${S.pm===m.code?'✓ '+t('f_used'):t('f_use')}</button></div>`).join(''):`<div class="emp" style="grid-column:1/-1">${t('noPay')}</div>`;
+  const p=curPkg(),m=S.pms.find(x=>x.code===S.pm);
+  const choices=S.pms.map(x=>`<button type="button" class="pay-choice ${S.pm===x.code?'on':''}" data-pick="${esc(x.code)}" aria-pressed="${S.pm===x.code}">${x.logo_path?`<img src="${U(x.logo_path)}" alt="">`:''}<span>${esc(x.name)}</span></button>`).join('');
+  const detail=m?`<div class="pay-detail">${m.qr_path?`<img class="qr" src="${U(m.qr_path)}" alt="QR ${esc(m.name)}">`:''}<div class="mut">${t('f_acc')}</div><div class="row"><code>${esc(m.account_number)||'—'}</code>${m.account_number?`<button type="button" class="ib" data-cp="${esc(m.account_number)}" aria-label="${t('copy')}">${ic('copy',16)}</button>`:''}</div>${m.account_holder?`<small class="mut">${esc(m.account_holder)}</small>`:''}<div class="amt">${t('f_amount')}: <b>${p?fmt(p.price_iqd)+' '+t('cur'):'—'}</b></div></div>`:'';
+  $('#pm').innerHTML=choices?choices+detail:`<div class="emp" style="grid-column:1/-1">${t('noPay')}</div>`;
 }
+
 function renderRc(){
   const a=$('#rc');
   if(!S.file){a.innerHTML=`<button type="button" class="btn sm" id="ru">${ic('up',16)} ${t('f_up')}</button><small class="mut">JPG / PNG / WEBP · 5MB</small>`;$('#ru').onclick=()=>$('#ff').click();return}
@@ -410,7 +430,7 @@ function applyL(){
   $('#cin').placeholder=t('c_ph');
   $('#qn').innerHTML=['live','parts','plit','track'].map(k=>`<a href="#${k}" data-go="${k}">${t(k)}</a>`).join('');
   $('#dr').innerHTML=MENU.map(k=>`<a href="#${k}" data-go="${k}">${t(k==='plit'?'plit':k)}</a>`).join('')+['privacy','terms','refund'].map(k=>`<button class="mi" data-lg="${k}">${t(k)}</button>`).join('');
-  S.vid=null;S.sig='';render();chatUI();
+  S.vid=null;S.sig='';render();chatUI();showOnline();
 }
 $('#lang').onchange=e=>{L=e.target.value;try{localStorage.setItem('v99_lang',L)}catch(x){}applyL()};
 $('#mn').innerHTML=ic('menu');$('#cb').insertAdjacentHTML('afterbegin',ic('chat',26));$('#cx').innerHTML=ic('x',16);$('#cs').innerHTML=ic('send',18);
@@ -511,6 +531,17 @@ async function sendMsg(){
 }
 $('#cb').onclick=toggleChat;$('#cx').onclick=toggleChat;$('#cs').onclick=sendMsg;$('#cin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();sendMsg()}};
 
+/* ---------- live presence (connected browser tabs) ---------- */
+const presence=sb.channel('v99-online-v1',{config:{presence:{key:crypto.randomUUID()}}});
+let presenceReady=false;
+function showOnline(){
+  $('#onlinebar').classList.toggle('connected',presenceReady);
+  $('#onlineCount').textContent=presenceReady?fmt(Object.keys(presence.presenceState()).length):'—';
+}
+presence.on('presence',{event:'sync'},()=>{presenceReady=true;showOnline()}).subscribe(async status=>{
+  if(status==='SUBSCRIBED'){const result=await presence.track({online_at:new Date().toISOString()});if(result!=='ok'){presenceReady=false;showOnline()}}
+  else {presenceReady=false;showOnline()}
+});
 /* ---------- init ---------- */
 applyL();load();chatInit(false).catch(()=>{});
 </script>
