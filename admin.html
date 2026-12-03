@@ -309,7 +309,7 @@ async function vSet(){
     if(f.length===1)return `<h3>${f[0]}</h3>`;
     const [k,l,t]=f;
     if(t==='c')return chk('st_'+k,l,SET[k]);
-    if(t==='i')return `<label><span>${l}</span>${pvImg(SET[k])}<input type="file" id="st_${k}" accept="image/jpeg,image/png,image/webp"></label>`;
+    if(t==='i')return `<label><span>${l}</span>${pvImg(SET[k])}<input type="file" id="st_${k}" accept="image/jpeg,image/png,image/webp">${k==='logo_path'&&SET[k]?`<button type="button" class="btn sm bad" data-a="dlogo" style="margin-top:8px">سڕینەوەی لۆگۆ</button>`:''}</label>`;
     return inp('st_'+k,l,SET[k]||'',t==='a'?'a':'t',t==='u'||t==='y'?'dir="ltr" placeholder="https://"':'');
   }).join('')+'<button class="btn" data-a="sset" style="margin-top:12px">پاشەکەوتکردن</button>';
 }
@@ -326,6 +326,16 @@ async function saveSet(){
     if(o.youtube_enabled&&!(o.youtube_url||SET.youtube_url))throw new Error('لینکی یوتیوب پێویستە بۆ چالاککردنی پەخش');
   }catch(e){return toast(e.message,'bad')}
   const r=await q(sb.from('site_settings').update(o).eq('id',1));if(!r.err){toast('پاشەکەوت کرا','ok');vSet()}
+}
+async function deleteLogo(b){
+  if(!confirm('دڵنیایت لە سڕینەوەی لۆگۆ؟'))return;
+  b.disabled=true;
+  const r=await q(sb.from('site_settings').update({logo_path:null}).eq('id',1).select('logo_path').single());
+  if(r.err){b.disabled=false;return}
+  SET.logo_path=null;
+  const input=$('#st_logo_path');
+  if(input){input.value='';const img=input.parentElement.querySelector('img');if(img){const msg=document.createElement('div');msg.className='mut';msg.textContent='وێنە نییە';img.replaceWith(msg)}}
+  b.remove();toast('لۆگۆ سڕایەوە','ok');
 }
 const l=f=>f[1];
 
@@ -395,6 +405,7 @@ document.addEventListener('click',e=>{
   else if(a==='sdn')slideMove(id,1);
   else if(a==='ssl')saveSlide(id);
   else if(a==='sset')saveSet();
+  else if(a==='dlogo')deleteLogo(b);
   else if(a==='slg')saveLegal(id);
   else if(a==='conv')openConv(id);
   else if(a==='cst')chatStatus(id);
