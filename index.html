@@ -162,6 +162,11 @@ footer .soc{justify-content:center;margin:0 0 6px}
 #cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}
 #cf input{flex:1}
 #cf .ib{background:var(--acc);color:#141813;border-color:var(--acc)}
+[hidden]{display:none!important}
+#pre{flex:1;overflow:auto;margin:0;border:0;border-radius:0;background:transparent;align-content:start;padding:18px}
+#pre p{color:var(--mut);font-size:13px}
+#pre select{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:2px;padding:12px 14px;font-size:16px}
+#pre select option{background:var(--bg)}
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--acc);padding:11px 20px;border-radius:2px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;font-weight:600;box-shadow:0 6px 24px #000a}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #toast.bad{border-color:var(--bad)}#toast.ok{border-color:var(--ok)}
@@ -263,6 +268,12 @@ html[lang="ckb"] .pk h3{font-family:"Rajdhani",sans-serif;letter-spacing:2px}
 <div id="cp" role="dialog">
   <header><b data-i="c_title"></b><button class="ib" id="cx" style="width:32px;height:32px"></button></header>
   <div id="cm"></div>
+  <form id="pre" hidden novalidate autocomplete="off">
+    <p data-i="c_pre"></p>
+    <label><span data-i="c_name"></span><input id="cpn" maxlength="40" autocomplete="name"></label>
+    <label><span data-i="c_lang"></span><select id="cpl"><option value="ar">العربية</option><option value="ku">کوردی</option><option value="en">English</option></select></label>
+    <button class="btn" id="cps" type="submit" data-i="c_start"></button>
+  </form>
   <div id="cf"><input id="cin" maxlength="1000" autocomplete="off"><button class="ib" id="cs"></button></div>
 </div>
 <div id="md"><div id="mb"></div></div>
@@ -282,7 +293,7 @@ unavail:'غير متاح',select:'اختيار',cur:'د.ع',
 f_title:'طلب شراء باقة',f_pkg:'الباقة المختارة',f_none:'اختر باقة أولاً',f_name:'الاسم الثلاثي',f_phone:'رقم الواتساب',f_pubg:'معرّف اللاعب (PUBG ID)',f_pay:'طريقة الدفع',f_use:'اختيار',f_used:'تم الاختيار',f_acc:'رقم الحساب',f_amount:'المبلغ',f_rec:'إيصال الدفع',f_up:'ارفع صورة الإيصال',f_rep:'استبدال',f_rm:'حذف',f_terms:'أوافق على',f_submit:'إرسال الطلب',f_sending:'جاري الإرسال...',
 copy:'نسخ',copied:'تم النسخ',ok_t:'تم استلام طلبك',ok_s:'احتفظ برمز التتبع لمتابعة حالة طلبك. سيتم التحقق من الدفع يدوياً من قبل الإدارة.',close:'إغلاق',
 t_go:'تحقق',t_nf:'لم يتم العثور على طلب بهذا الرمز',t_note:'ملاحظة الإدارة',s_pending:'قيد المراجعة',s_approved:'مقبول',s_rejected:'مرفوض',date:'التاريخ',
-c_title:'الدعم المباشر',c_ph:'اكتب رسالتك...',c_closed:'تم إغلاق هذه المحادثة',c_hi:'مرحباً، كيف يمكننا مساعدتك؟',
+c_title:'الدعم المباشر',c_ph:'اكتب رسالتك...',c_closed:'تم إغلاق هذه المحادثة',c_hi:'مرحباً، كيف يمكننا مساعدتك؟',c_pre:'عرّفنا بنفسك قبل بدء المحادثة',c_name:'الاسم',c_lang:'لغة المحادثة',c_start:'بدء المحادثة',e_cname:'أدخل اسمك (حرفان على الأقل)',
 ph:'الهاتف',em:'البريد',ad:'العنوان',hr:'ساعات العمل',empty:'لا توجد معلومات',
 e_terms_required:'يجب الموافقة على الشروط',e_invalid_name:'أدخل الاسم الثلاثي بشكل صحيح',e_invalid_phone:'رقم الواتساب غير صحيح',e_invalid_pubg_id:'معرّف اللاعب غير صحيح (أرقام فقط)',e_package_unavailable:'الباقة غير متاحة',e_method_disabled:'طريقة الدفع غير متاحة',e_invalid_receipt:'تعذّر التحقق من الإيصال، أعد رفعه',e_receipt_used:'هذا الإيصال مستخدم مسبقاً',e_rate_limited:'محاولات كثيرة، حاول لاحقاً',e_conversation_closed:'المحادثة مغلقة',e_auth_required:'تعذّر بدء الجلسة',e_forbidden:'غير مسموح',e_generic:'حدث خطأ، حاول مرة أخرى',e_type:'نوع الملف غير مدعوم (JPG/PNG/WEBP)',e_size:'حجم الملف أكبر من 5MB',e_need_pkg:'اختر باقة',e_need_pay:'اختر طريقة الدفع',e_need_rec:'ارفع إيصال الدفع'},
 ku:{onlineNow:'ئۆنلاین ئێستا',menu:'مینیو',live:'پەخشی ڕاستەوخۆ',rules:'ڕێساکانی پاڵەوانێتی',parts:'بەشداربووە پەسەندکراوەکان',plit:'پاکێجەکانی PLIT',track:'بەدواداچوونی داواکاری',about:'دەربارە',faq:'پرسیارە باوەکان',contact:'پەیوەندی',privacy:'سیاسەتی تایبەتمەندی',terms:'مەرج و ڕێساکان',refund:'سیاسەتی گەڕاندنەوە',
@@ -291,7 +302,7 @@ unavail:'بەردەست نییە',select:'هەڵبژێرە',cur:'دینار',
 f_title:'داواکاری کڕینی پاکێج',f_pkg:'پاکێجی هەڵبژێردراو',f_none:'سەرەتا پاکێجێک هەڵبژێرە',f_name:'ناوی سیانی',f_phone:'ژمارەی واتسئەپ',f_pubg:'ئایدی یاریزان (PUBG ID)',f_pay:'شێوازی پارەدان',f_use:'هەڵبژێرە',f_used:'هەڵبژێردرا',f_acc:'ژمارەی هەژمار',f_amount:'بڕی پارە',f_rec:'پسوولەی پارەدان',f_up:'وێنەی پسوولە باربکە',f_rep:'گۆڕین',f_rm:'سڕینەوە',f_terms:'ڕازیم بە',f_submit:'ناردنی داواکاری',f_sending:'دەنێردرێت...',
 copy:'کۆپی',copied:'کۆپی کرا',ok_t:'داواکارییەکەت وەرگیرا',ok_s:'ئەم کۆدی بەدواداچوونە بپارێزە بۆ زانینی دۆخی داواکارییەکەت. پارەدان بە دەست لەلایەن بەڕێوەبەرەوە پشکنین دەکرێت.',close:'داخستن',
 t_go:'پشکنین',t_nf:'داواکاری بەم کۆدە نەدۆزرایەوە',t_note:'تێبینی بەڕێوەبەر',s_pending:'چاوەڕێی پشکنین',s_approved:'پەسەندکراو',s_rejected:'ڕەتکراوە',date:'بەروار',
-c_title:'پشتگیری ڕاستەوخۆ',c_ph:'نامەکەت بنووسە...',c_closed:'ئەم گفتوگۆیە داخراوە',c_hi:'سڵاو، چۆن یارمەتیت بدەین؟',
+c_title:'پشتگیری ڕاستەوخۆ',c_ph:'نامەکەت بنووسە...',c_closed:'ئەم گفتوگۆیە داخراوە',c_hi:'سڵاو، چۆن یارمەتیت بدەین؟',c_pre:'پێش دەستپێکردنی گفتوگۆ ناوەکەت بنووسە',c_name:'ناو',c_lang:'زمانی گفتوگۆ',c_start:'دەستپێکردنی گفتوگۆ',e_cname:'ناوەکەت بنووسە (لانیکەم ٢ پیت)',
 ph:'تەلەفۆن',em:'ئیمەیڵ',ad:'ناونیشان',hr:'کاتی کار',empty:'زانیاری نییە',
 e_terms_required:'دەبێت ڕازی بیت بە مەرجەکان',e_invalid_name:'ناوی سیانی بە دروستی بنووسە',e_invalid_phone:'ژمارەی واتسئەپ هەڵەیە',e_invalid_pubg_id:'ئایدی یاریزان هەڵەیە (تەنها ژمارە)',e_package_unavailable:'پاکێجەکە بەردەست نییە',e_method_disabled:'شێوازی پارەدان بەردەست نییە',e_invalid_receipt:'پسوولەکە پشتڕاست نەکرایەوە، دووبارە باری بکە',e_receipt_used:'ئەم پسوولەیە پێشتر بەکارهاتووە',e_rate_limited:'هەوڵی زۆرە، دواتر هەوڵ بدەرەوە',e_conversation_closed:'گفتوگۆکە داخراوە',e_auth_required:'دەستپێکردنی دانیشتن سەرکەوتوو نەبوو',e_forbidden:'ڕێگەپێدراو نییە',e_generic:'هەڵەیەک ڕوویدا، دووبارە هەوڵ بدەرەوە',e_type:'جۆری فایل پشتگیری ناکرێت (JPG/PNG/WEBP)',e_size:'قەبارەی فایل لە 5MB زیاترە',e_need_pkg:'پاکێجێک هەڵبژێرە',e_need_pay:'شێوازی پارەدان هەڵبژێرە',e_need_rec:'وێنەی پسوولە باربکە'},
 en:{onlineNow:'Online now',menu:'Menu',live:'Live Broadcast',rules:'Tournament Rules',parts:'Approved Participants',plit:'PLIT Packages',track:'Track Request',about:'About',faq:'FAQ',contact:'Contact',privacy:'Privacy Policy',terms:'Terms and Conditions',refund:'Refund Policy',
@@ -300,7 +311,7 @@ unavail:'Unavailable',select:'Select',cur:'IQD',
 f_title:'Package Purchase Request',f_pkg:'Selected package',f_none:'Select a package first',f_name:'Full three-part name',f_phone:'WhatsApp number',f_pubg:'PUBG Player ID',f_pay:'Payment method',f_use:'Select',f_used:'Selected',f_acc:'Account number',f_amount:'Amount',f_rec:'Payment receipt',f_up:'Upload receipt image',f_rep:'Replace',f_rm:'Remove',f_terms:'I accept the',f_submit:'Submit request',f_sending:'Submitting...',
 copy:'Copy',copied:'Copied',ok_t:'Your request was received',ok_s:'Keep this tracking code to follow your request. Payment is verified manually by the administrator.',close:'Close',
 t_go:'Check',t_nf:'No request found with this code',t_note:'Admin note',s_pending:'Under review',s_approved:'Approved',s_rejected:'Rejected',date:'Date',
-c_title:'Live Support',c_ph:'Type your message...',c_closed:'This conversation is closed',c_hi:'Hello, how can we help you?',
+c_title:'Live Support',c_ph:'Type your message...',c_closed:'This conversation is closed',c_hi:'Hello, how can we help you?',c_pre:'Tell us who you are before starting the chat',c_name:'Name',c_lang:'Chat language',c_start:'Start chat',e_cname:'Enter your name (2 characters minimum)',
 ph:'Phone',em:'Email',ad:'Address',hr:'Working hours',empty:'No information',
 e_terms_required:'You must accept the terms',e_invalid_name:'Enter your full three-part name',e_invalid_phone:'Invalid WhatsApp number',e_invalid_pubg_id:'Invalid player ID (digits only)',e_package_unavailable:'Package unavailable',e_method_disabled:'Payment method unavailable',e_invalid_receipt:'Receipt could not be verified, upload it again',e_receipt_used:'This receipt was already used',e_rate_limited:'Too many attempts, try again later',e_conversation_closed:'Conversation closed',e_auth_required:'Could not start session',e_forbidden:'Not allowed',e_generic:'Something went wrong, please try again',e_type:'Unsupported file type (JPG/PNG/WEBP)',e_size:'File is larger than 5MB',e_need_pkg:'Select a package',e_need_pay:'Select a payment method',e_need_rec:'Upload the payment receipt'}
 };
@@ -512,11 +523,11 @@ try{const c=localStorage.getItem('v99_code');if(c)$('#tc').value=c}catch(e){}
 
 /* ---------- private chat (anonymous auth session) ---------- */
 const C={uid:null,conv:null,msgs:[],open:false,busy:false,ch:null};
-async function chatInit(create){
+async function chatInit(create,name){
   let {data:{session}}=await sb.auth.getSession();
   if(!session){if(!create)return;const r=await sb.auth.signInAnonymously();if(r.error)throw {message:'auth_required'};session=r.data.session}
   C.uid=session.user.id;if(C.conv)return;
-  if(create){const r=await sb.rpc('chat_open',{p_name:null});if(r.error)throw r.error;C.conv=r.data}
+  if(create){const r=await sb.rpc('chat_open',{p_name:name||null});if(r.error)throw r.error;C.conv=r.data}
   else{const r=await sb.from('chat_conversations').select('*').eq('visitor_id',C.uid).maybeSingle();if(!r.data)return;C.conv=r.data}
   const m=await sb.from('chat_messages').select('*').eq('conversation_id',C.conv.id).order('created_at').limit(200);
   C.msgs=m.data||[];
@@ -537,13 +548,28 @@ function chatUI(){
   box.scrollTop=box.scrollHeight;
   const closed=!!(C.conv&&C.conv.status==='closed');$('#cin').disabled=closed;$('#cs').disabled=closed;
 }
+function showPre(on){$('#pre').hidden=!on;$('#cm').hidden=on;$('#cf').hidden=on}
 async function toggleChat(){
   const p=$('#cp');
   if(p.classList.contains('open')){p.classList.remove('open');C.open=false;chatUI();return}
   p.classList.add('open');C.open=true;
-  try{await chatInit(true);if(C.conv&&C.conv.unread_visitor>0)markRead();chatUI();$('#cin').focus()}
+  try{
+    if(!C.conv)await chatInit(false);
+    if(!C.conv){showPre(true);try{$('#cpn').value=localStorage.getItem('v99_cn')||''}catch(x){}$('#cpl').value=L;$('#cpn').focus();return}
+    showPre(false);if(C.conv.unread_visitor>0)markRead();chatUI();$('#cin').focus()}
   catch(e){p.classList.remove('open');C.open=false;toast(errMsg(e),'bad')}
 }
+$('#pre').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nm=$('#cpn').value.replace(/\s+/g,' ').trim(),lg=$('#cpl').value;
+  if(nm.length<2||/[<>"`{}\\]/.test(nm))return toast(t('e_cname'),'bad');
+  const lab={ar:'العربية',ku:'کوردی',en:'English'}[lg]||lg,b=$('#cps');b.disabled=true;
+  try{
+    await chatInit(true,nm+' · '+lab);
+    try{localStorage.setItem('v99_cn',nm)}catch(x){}
+    showPre(false);chatUI();$('#cin').focus();
+  }catch(err){toast(errMsg(err),'bad')}finally{b.disabled=false}
+});
 async function sendMsg(){
   const i=$('#cin'),v=i.value.trim();if(!v||C.busy||!C.conv)return;
   if(Date.now()-(C.last||0)<1200)return;C.last=Date.now();C.busy=true;
