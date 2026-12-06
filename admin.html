@@ -17,17 +17,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--acc)}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);box-shadow:0 2px 0 var(--acc);display:flex;justify-content:space-between;align-items:center;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
 header b{font:800 20px var(--hf);letter-spacing:3px;color:var(--acc)}
-nav{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:19;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--ln);scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:none;background:var(--card);border:1px solid var(--ln);padding:6px 14px;border-radius:2px;cursor:pointer;font-weight:600;position:relative;white-space:nowrap}
+/* tabs: all visible, side by side in a grid (no sideways scrolling) */
+nav{background:var(--bg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln)}
+nav button{background:var(--card);border:1px solid var(--ln);padding:6px 4px;min-height:42px;border-radius:2px;cursor:pointer;font-weight:600;font-size:13px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}
 nav button.on{background:var(--acc);color:#141813;border-color:var(--acc)}
-nav i{font-style:normal;background:var(--bad);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;margin-inline-start:6px;display:none}
+nav i{font-style:normal;background:var(--bad);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;display:none}
+@media(min-width:640px){nav{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}nav button{font-size:14px}}
 main{max-width:980px;margin:auto;padding:16px 14px 80px}
 h2{font:700 21px var(--hf);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:flex;gap:10px;align-items:center}
 h2:after{content:"";flex:1;height:1px;background:var(--ln)}
 h3{font:700 16px var(--hf);letter-spacing:1px;color:var(--acc);margin:18px 0 8px;text-transform:uppercase}
 .box,.card{background:var(--card);border:1px solid var(--ln);border-inline-start:3px solid var(--acc);border-radius:2px;padding:14px;margin-bottom:12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .st{background:var(--card);border:1px solid var(--ln);border-top:3px solid var(--acc);padding:14px;text-align:center}
 .st b{display:block;font:800 30px var(--hf);color:var(--acc)}
 .st span{color:var(--mut);font-size:13px}
@@ -44,13 +45,20 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);vertical-ali
 .btn.bad{background:var(--bad);color:#fff}.btn.ok{background:var(--ok)}.btn.gh{background:transparent;color:var(--tx);border:1px solid var(--ln)}
 .btn:disabled{opacity:.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* button rows: equal-width buttons side by side */
+.row.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.row.g .btn{padding:10px 6px;font-size:14px;letter-spacing:0;text-transform:none;line-height:1.3}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .bar{display:flex;gap:8px;margin-bottom:12px}.bar select{width:auto}
 .pill{display:inline-block;padding:0 12px;border:1px solid;font:700 13px var(--hf);text-transform:uppercase}
 .pill.pending{color:var(--acc)}.pill.approved,.pill.on{color:var(--ok)}.pill.rejected,.pill.off{color:var(--bad)}
-.li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);padding:8px 12px;margin-bottom:6px}
+.li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card);border:1px solid var(--ln);padding:8px 12px;margin-bottom:6px}
 .li .n{background:var(--acc);color:#141813;min-width:26px;height:26px;display:grid;place-items:center;font:700 14px var(--hf)}
-.li .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* list action buttons: one row, equal columns on phones */
+.acts{display:grid;grid-template-columns:.6fr .6fr 1.3fr 1.6fr 1.3fr;gap:6px;width:100%}
+.acts .btn{padding:8px 2px;font-size:13px;letter-spacing:0;text-transform:none;white-space:nowrap}
+@media(min-width:700px){.acts{display:flex;width:auto}.acts .btn{padding:6px 12px;font-size:14px}}
 .pv{max-height:110px;max-width:100%;background:#fff;padding:4px;border-radius:2px;display:block;margin-bottom:6px}
 .pv.w{max-height:260px;width:auto}
 .two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -140,7 +148,7 @@ const TABS=[['dash','داشبۆرد'],['req','داواکارییەکان'],['par
 let TAB='dash',CH_CH=null;
 const V=$('#view');
 function start(){
-  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}">${l}<i></i></button>`).join('');
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}"><span>${l}</span><i></i></button>`).join('');
   $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
   realtime();go('dash');
 }
@@ -192,7 +200,7 @@ async function openReq(id){
    <h3>پسوولە</h3><div id="rcp" class="emp">…</div>
    ${inp('n_pub','تێبینی بۆ کڕیار (لە بەدواداچووندا دەردەکەوێت)',r.public_note||'','a')}
    ${inp('n_adm','تێبینی تایبەت (تەنها بۆ بەڕێوەبەر)',r.admin_note||'','a')}
-   <div class="row"><button class="btn ok" data-a="rv" data-id="${id}" data-s="approved">پەسەندکردن</button><button class="btn bad" data-a="rv" data-id="${id}" data-s="rejected">ڕەتکردنەوە</button><button class="btn gh" data-a="rv" data-id="${id}" data-s="pending">گەڕاندنەوە بۆ چاوەڕێ</button><button class="btn gh" onclick="closeM()">داخستن</button></div>
+   <div class="row g"><button class="btn ok" data-a="rv" data-id="${id}" data-s="approved">پەسەندکردن</button><button class="btn bad" data-a="rv" data-id="${id}" data-s="rejected">ڕەتکردنەوە</button><button class="btn gh" data-a="rv" data-id="${id}" data-s="pending">گەڕاندنەوە بۆ چاوەڕێ</button><button class="btn gh" onclick="closeM()">داخستن</button></div>
    ${r.status==='approved'?`<h3>بڵاوکردنەوە لە لیستی بەشداربووان</h3>${inp('pn','ناوی پیشاندان',r.full_name)}<button class="btn" data-a="pub" data-id="${id}">زیادکردن بۆ لیست</button>`:''}`);
   const s=await sb.storage.from('receipts').createSignedUrl(r.receipt_path,300);
   $('#rcp').innerHTML=s.data?`<a href="${esc(s.data.signedUrl)}" target="_blank" rel="noopener"><img class="pv w" src="${esc(s.data.signedUrl)}" alt="receipt"></a>`:'نەتوانرا پسوولە بکرێتەوە';
@@ -213,8 +221,8 @@ async function vCrud(k){CK=k;const c=CR[k];const r=await q(sb.from(c.t).select('
 function drawCrud(){
   const c=CR[CK];
   V.innerHTML=`<h2>${c.h}</h2><button class="btn" data-a="add" style="margin-bottom:12px">+ زیادکردن</button>`+(LST.length?LST.map((r,i)=>`<div class="li"><span class="n">${i+1}</span><span class="t">${esc(c.lb(r))||'—'}</span><span class="pill ${r.is_published?'on':'off'}">${r.is_published?'بڵاوکراوە':'شاراوە'}</span>
-   <button class="btn sm gh" data-a="up" data-id="${r.id}">▲</button><button class="btn sm gh" data-a="dn" data-id="${r.id}">▼</button>
-   <button class="btn sm" data-a="edit" data-id="${r.id}">دەستکاری</button><button class="btn sm gh" data-a="tog" data-id="${r.id}">${r.is_published?'شاردنەوە':'بڵاوکردنەوە'}</button><button class="btn sm bad" data-a="del" data-id="${r.id}">سڕینەوە</button></div>`).join(''):'<div class="emp">بەتاڵە</div>');
+   <span class="acts"><button class="btn sm gh" data-a="up" data-id="${r.id}">▲</button><button class="btn sm gh" data-a="dn" data-id="${r.id}">▼</button>
+   <button class="btn sm" data-a="edit" data-id="${r.id}">دەستکاری</button><button class="btn sm gh" data-a="tog" data-id="${r.id}">${r.is_published?'شاردنەوە':'بڵاوکردنەوە'}</button><button class="btn sm bad" data-a="del" data-id="${r.id}">سڕینەوە</button></span></div>`).join(''):'<div class="emp">بەتاڵە</div>');
 }
 async function move(id,d){
   const i=LST.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=LST.length)return;
@@ -223,7 +231,7 @@ async function move(id,d){
 }
 function editCrud(id){
   const c=CR[CK],r=id?LST.find(x=>x.id===id):{};
-  modal(`<h2>${id?'دەستکاری':'زیادکردن'}</h2>`+c.f.map(([k,l,t])=>inp('f_'+k,l,r[k]||'',t)).join('')+chk('f_pub','بڵاوکراوە',id?r.is_published:true)+`<div class="row"><button class="btn" data-a="save" data-id="${id||''}">پاشەکەوتکردن</button><button class="btn gh" onclick="closeM()">داخستن</button></div>`);
+  modal(`<h2>${id?'دەستکاری':'زیادکردن'}</h2>`+c.f.map(([k,l,t])=>inp('f_'+k,l,r[k]||'',t)).join('')+chk('f_pub','بڵاوکراوە',id?r.is_published:true)+`<div class="row g"><button class="btn" data-a="save" data-id="${id||''}">پاشەکەوتکردن</button><button class="btn gh" onclick="closeM()">داخستن</button></div>`);
 }
 async function saveCrud(id){
   const c=CR[CK],o={is_published:on('f_pub')};c.f.forEach(([k])=>o[k]=val('f_'+k));
