@@ -72,12 +72,19 @@ background:linear-gradient(var(--bc),var(--bc)) 0 0/14px 2px,linear-gradient(var
 .rl .card{display:flex;gap:14px;align-items:flex-start}
 .rl b{font-size:16px}
 .rl p,.cnt{white-space:pre-line;color:var(--mut);margin-top:4px}
-.pl{display:grid;gap:6px;list-style:none;padding:0}
-.pl li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--ln);padding:8px 14px;border-radius:2px}
-.pl li:nth-child(even){background:#252d1c}
-.pl .n{width:28px;height:28px;font-size:14px}
-.tot{margin-top:12px;color:var(--mut);font-weight:600}
-.tot b{color:var(--acc);font:700 20px var(--hf)}
+
+/* Participants roster board (100 slots) */
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:8px 14px;border:1px solid var(--ln);border-inline-start:3px solid var(--acc);background:#1b2114;color:var(--mut);font-weight:600}
+.rh b{color:var(--acc);font:700 22px var(--hf)}
+.rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;list-style:none;padding:0}
+.rm li{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.rm .sp{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:end center;overflow:hidden;background:#232a1b;border:1px solid var(--ln);color:#3d4830}
+.rm .sp svg{width:78%;height:78%}
+.rm .sp i{position:absolute;top:0;inset-inline-start:0;background:var(--acc);color:#141813;font:700 11px/1 var(--hf);padding:3px 6px;font-style:normal}
+.rm li.f .sp{border:2px solid var(--acc);background:linear-gradient(160deg,#3b3418,#1f1b0d);color:var(--acc);box-shadow:inset 0 0 0 2px #141813,0 0 0 1px #e9a12655}
+.rm .nm{width:100%;min-height:2.6em;text-align:center;font-size:11px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:700px){.rm{grid-template-columns:repeat(10,minmax(0,1fr))}.rm .nm{font-size:12.5px}}
+
 .pks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .pk{--pc:var(--acc);--bc:var(--pc);border-color:var(--pc);border-top:3px solid var(--pc);text-align:center;display:flex;flex-direction:column;gap:8px;padding:20px 16px}
 .pk.gold{--pc:#E9A126}.pk.diamond{--pc:#6fd0f0}.pk.almas{--pc:#e0587f}
@@ -376,8 +383,12 @@ function renderLive(){
 function renderRules(){
   $('#rl').innerHTML=S.rules.length?S.rules.map((r,i)=>`<div class="card"><span class="n">${i+1}</span><div><b>${esc(f(r,'title'))}</b>${f(r,'body')?`<p>${esc(f(r,'body'))}</p>`:''}</div></div>`).join(''):`<div class="emp">${t('noRules')}</div>`;
 }
+const SIL='<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><circle cx="32" cy="22" r="11"/><path d="M8 64c0-16 10-26 24-26s24 10 24 26z"/></svg>';
 function renderParts(){
-  $('#pa').innerHTML=S.parts.length?`<ol class="pl">${S.parts.map((p,i)=>`<li><span class="n">${i+1}</span><span>${esc(p.display_name)}</span></li>`).join('')}</ol><p class="tot">${t('total')}: <b>${fmt(S.parts.length)}</b></p>`:`<div class="emp">${t('noParts')}</div>`;
+  const n=S.parts.length,cap=Math.max(100,Math.ceil(n/20)*20),slots=[];
+  for(let i=0;i<cap;i++){const p=S.parts[i];
+    slots.push(p?`<li class="f"><div class="sp">${SIL}<i>${fmt(i+1)}</i></div><span class="nm">${esc(p.display_name)}</span></li>`:`<li><div class="sp">${SIL}</div><span class="nm"></span></li>`)}
+  $('#pa').innerHTML=`<div class="rh"><span>${t('total')}</span><span dir="ltr"><b>${fmt(n)}</b> / ${fmt(cap)}</span></div><ol class="rm">${slots.join('')}</ol>`;
 }
 function renderPk(){
   $('#pks').innerHTML=S.pkgs.length?S.pkgs.map(p=>{
