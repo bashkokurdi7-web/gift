@@ -282,7 +282,7 @@ html[lang="ckb"] .pk h3{font-family:"Rajdhani",sans-serif;letter-spacing:2px}
 <script>
 const SUPABASE_URL='https://gajetehfwncdcdwuhdqj.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_KhShmF9koFgTHgT518T90A_AmltWe_-';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storageKey:'v99-visitor-auth'}}); /* separate session from admin.html */
 
 /* ---------- i18n ---------- */
 const T={
