@@ -565,10 +565,16 @@ $('#pre').addEventListener('submit',async e=>{
   if(nm.length<2||/[<>"`{}\\]/.test(nm))return toast(t('e_cname'),'bad');
   const lab={ar:'العربية',ku:'کوردی',en:'English'}[lg]||lg,b=$('#cps');b.disabled=true;
   try{
-    await chatInit(true,nm+' · '+lab);
+    const full=nm+' · '+lab;let used,last=null;
+    for(const x of [full,nm,null]){
+      try{await chatInit(true,x);used=x;last=null;break}
+      catch(err){last=err;if(err&&err.message==='auth_required')break}
+    }
+    if(!C.conv)throw last||{message:'generic'};
+    if(used!==full){const r=await sb.rpc('chat_send',{p_conversation_id:C.conv.id,p_body:'\u{1F464} '+full});if(!r.error&&r.data)addMsg(r.data)}
     try{localStorage.setItem('v99_cn',nm)}catch(x){}
     showPre(false);chatUI();$('#cin').focus();
-  }catch(err){toast(errMsg(err),'bad')}finally{b.disabled=false}
+  }catch(err){toast(errMsg(err)+(err&&err.message?' ('+err.message+')':''),'bad')}finally{b.disabled=false}
 });
 async function sendMsg(){
   const i=$('#cin'),v=i.value.trim();if(!v||C.busy||!C.conv)return;
