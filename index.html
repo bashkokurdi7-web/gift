@@ -73,22 +73,21 @@ background:linear-gradient(var(--bc),var(--bc)) 0 0/14px 2px,linear-gradient(var
 .rl b{font-size:16px}
 .rl p,.cnt{white-space:pre-line;color:var(--mut);margin-top:4px}
 
-/* Participants roster board — PUBG room lobby look (8 per row, scroll box) */
+/* Participants roster board — PUBG room lobby look (8 per row, names under tiles) */
 .rp{background:rgba(14,14,14,.82);border:1px solid rgba(255,255,255,.14);padding:10px}
 .rh{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 8px;color:#cfcfcf;font-size:13px;font-weight:600}
 .rh b{color:#fff;font:700 20px var(--hf)}
-.rb{height:380px;overflow-y:auto;overscroll-behavior:contain;padding-inline-end:4px;scrollbar-width:thin;scrollbar-color:#8d96a3 transparent}
-.rm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 6px;list-style:none;padding:0}
-.rm li{min-width:0}
-.rm .sp{position:relative;aspect-ratio:1;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
+.rb{height:400px;overflow-y:auto;overscroll-behavior:contain;padding-inline-end:4px;scrollbar-width:thin;scrollbar-color:#8d96a3 transparent}
+.rm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px 6px;list-style:none;padding:0}
+.rm li{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rm .sp{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
 .rm .av{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff' fill-opacity='.15'%3E%3Ccircle cx='32' cy='23' r='11'/%3E%3Cpath d='M9 64c0-15 9-24 23-24s23 9 23 24z'/%3E%3C/g%3E%3C/svg%3E") center 82%/78% no-repeat}
 .rm li.f .sp{border:0;padding:3px;background:linear-gradient(135deg,#f6d77a,#a8741a 40%,#ecc862 65%,#7d5410);box-shadow:0 0 6px #e9a12644}
 .rm li.f.s .sp{background:linear-gradient(135deg,#f4f6f9,#8d96a3 40%,#dde2e8 65%,#5c6470);box-shadow:none}
 .rm li.f .av{inset:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23cfd6df' fill-opacity='.5'%3E%3Ccircle cx='32' cy='23' r='11'/%3E%3Cpath d='M9 64c0-15 9-24 23-24s23 9 23 24z'/%3E%3C/g%3E%3C/svg%3E") center 82%/78% no-repeat,linear-gradient(160deg,#3d4655,#1a1f26)}
 .rm .sp i{position:absolute;z-index:2;top:3px;inset-inline-start:3px;background:rgba(0,0,0,.7);color:#f6d77a;font:700 9px/1 var(--hf);padding:2px 4px;font-style:normal}
-.rm .nm{position:absolute;z-index:2;left:3px;right:3px;bottom:3px;padding:12px 3px 2px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;text-align:center;font-size:8px;line-height:1.2;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rm li[data-n]{cursor:pointer}
-@media(min-width:700px){.rp{padding:14px 16px}.rb{height:460px}.rm{gap:14px 10px}.rm .sp i{font-size:12px;padding:3px 6px}.rm .nm{font-size:11.5px;padding-top:16px}}
+.rm .nm{width:100%;text-align:center;color:#f1efe6;font-size:9.5px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:700px){.rp{padding:14px 16px}.rb{height:480px}.rm{gap:16px 10px}.rm .sp i{font-size:12px;padding:3px 6px}.rm .nm{font-size:13px;-webkit-line-clamp:2}}
 
 .pks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .pk{--pc:var(--acc);--bc:var(--pc);border-color:var(--pc);border-top:3px solid var(--pc);text-align:center;display:flex;flex-direction:column;gap:8px;padding:20px 16px}
@@ -402,9 +401,8 @@ function renderRules(){
 function renderParts(){
   const n=S.parts.length,cap=Math.max(100,Math.ceil(n/8)*8),slots=[];
   for(let i=0;i<cap;i++){const p=S.parts[i];
-    slots.push(p?`<li class="f${i%2?' s':''}" data-n="${esc(p.display_name)}"><div class="sp"><b class="av"></b><i>${fmt(i+1)}</i><span class="nm">${esc(p.display_name)}</span></div></li>`:`<li><div class="sp"><b class="av"></b></div></li>`)}
+    slots.push(p?`<li class="f${i%2?' s':''}"><div class="sp"><b class="av"></b><i>${fmt(i+1)}</i></div><span class="nm">${esc(p.display_name)}</span></li>`:`<li><div class="sp"><b class="av"></b></div></li>`)}
   $('#pa').innerHTML=`<div class="rp"><div class="rh"><span>${t('total')}</span><span dir="ltr"><b>${fmt(n)}</b> / ${fmt(cap)}</span></div><div class="rb"><ol class="rm">${slots.join('')}</ol></div></div>`;
-  $('#pa').onclick=e=>{const l=e.target.closest('li[data-n]');if(l)toast(l.dataset.n)};
 }
 function renderPk(){
   $('#pks').innerHTML=S.pkgs.length?S.pkgs.map(p=>{
