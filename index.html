@@ -525,7 +525,7 @@ try{const c=localStorage.getItem('v99_code');if(c)$('#tc').value=c}catch(e){}
 const C={uid:null,conv:null,msgs:[],open:false,busy:false,ch:null};
 async function chatInit(create,name){
   let {data:{session}}=await sb.auth.getSession();
-  if(!session){if(!create)return;const r=await sb.auth.signInAnonymously();if(r.error)throw {message:'auth_required'};session=r.data.session}
+  if(!session){if(!create)return;const r=await sb.auth.signInAnonymously();if(r.error)throw {message:'auth_required',detail:(r.error.code||'')+' '+(r.error.message||'')};session=r.data.session}
   C.uid=session.user.id;if(C.conv)return;
   if(create){const r=await sb.rpc('chat_open',{p_name:name||null});if(r.error)throw r.error;C.conv=r.data}
   else{const r=await sb.from('chat_conversations').select('*').eq('visitor_id',C.uid).maybeSingle();if(!r.data)return;C.conv=r.data}
@@ -574,7 +574,7 @@ $('#pre').addEventListener('submit',async e=>{
     if(used!==full){const r=await sb.rpc('chat_send',{p_conversation_id:C.conv.id,p_body:'\u{1F464} '+full});if(!r.error&&r.data)addMsg(r.data)}
     try{localStorage.setItem('v99_cn',nm)}catch(x){}
     showPre(false);chatUI();$('#cin').focus();
-  }catch(err){toast(errMsg(err)+(err&&err.message?' ('+err.message+')':''),'bad')}finally{b.disabled=false}
+  }catch(err){toast(errMsg(err)+(err&&err.message?' ('+err.message+(err.detail?': '+err.detail:'')+')':''),'bad')}finally{b.disabled=false}
 });
 async function sendMsg(){
   const i=$('#cin'),v=i.value.trim();if(!v||C.busy||!C.conv)return;
